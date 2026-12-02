@@ -17,7 +17,7 @@ app = (d / 'bstone.3dsx').read_bytes()
 assert len(smdh) == 0x36C0 and smdh[:4] == b'SMDH', 'Invalid SMDH'
 expected = ('Blake Stone 3DS',
             'Blake Stone: Aliens of Gold & Planet Strike for New Nintendo 3DS',
-            'Carlos de la Barrera Perez')
+            'xXNukem')
 for language in range(16):
     start = 8 + language * 0x200
     actual = tuple(smdh[start + offset:start + offset + length].decode('utf-16le').split('\0')[0]

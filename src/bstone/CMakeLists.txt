@@ -458,6 +458,6 @@ set(BSTONE_SMDH "${CMAKE_CURRENT_BINARY_DIR}/bstone.smdh")
 ctr_generate_smdh(OUTPUT "${BSTONE_SMDH}"
     NAME "Blake Stone 3DS"
     DESCRIPTION "Blake Stone: Aliens of Gold & Planet Strike for New Nintendo 3DS"
-    AUTHOR "Carlos de la Barrera Perez"
+    AUTHOR "xXNukem"
     ICON "${CMAKE_SOURCE_DIR}/assets/bstone-3ds-icon-48.png")
 ctr_create_3dsx(bstone SMDH "${BSTONE_SMDH}")

@@ -30,6 +30,12 @@ struct IntroFonts
     std::vector<std::uint8_t> menu;
 };
 
+enum class FontCase
+{
+    uppercase,
+    as_written
+};
+
 Stage& current_stage();
 
 IntroFonts& fonts();
@@ -39,7 +45,8 @@ void set_stage(Stage stage);
 
 int font_text_width(
     const std::vector<std::uint8_t>& data,
-    const char* text);
+    const char* text,
+    FontCase font_case = FontCase::uppercase);
 
 void draw_font(
     int x,
@@ -47,7 +54,8 @@ void draw_font(
     const char* text,
     const std::vector<std::uint8_t>& data,
     int scale,
-    u32 color);
+    u32 color,
+    FontCase font_case = FontCase::uppercase);
 
 void draw_centered(
     const char* text,
@@ -55,7 +63,8 @@ void draw_centered(
     bool is_title,
     int scale,
     u32 color,
-    bool afterglow = true);
+    bool afterglow = true,
+    FontCase font_case = FontCase::uppercase);
 
 void draw_menu_title(bool planet_strike);
 void draw();

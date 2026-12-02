@@ -74,9 +74,17 @@ void set_stage(Stage stage)
 // Font 4: menu items.
 // --------------------------------------------------
 
+static unsigned char font_character(unsigned char ch, FontCase font_case)
+{
+    return font_case == FontCase::uppercase && ch >= 'a' && ch <= 'z'
+        ? static_cast<unsigned char>(ch - 'a' + 'A')
+        : ch;
+}
+
 int font_text_width(
     const std::vector<std::uint8_t>& data,
-    const char* text)
+    const char* text,
+    FontCase font_case)
 {
     if (data.size() < sizeof(fontstruct))
     {
@@ -93,10 +101,7 @@ int font_text_width(
              reinterpret_cast<const unsigned char*>(text);
          *p; ++p)
     {
-        const auto ch =
-            static_cast<unsigned char>(
-                *p >= 'a' && *p <= 'z' ?
-                *p - 32 : *p);
+        const auto ch = font_character(*p, font_case);
 
         width += static_cast<unsigned char>(
             font->width[ch]);
@@ -111,7 +116,8 @@ void draw_font(
     const char* text,
     const std::vector<std::uint8_t>& data,
     int scale,
-    u32 color)
+    u32 color,
+    FontCase font_case)
 {
     if (data.size() < sizeof(fontstruct))
     {
@@ -133,10 +139,7 @@ void draw_font(
              reinterpret_cast<const unsigned char*>(text);
          *p; ++p)
     {
-        const auto ch =
-            static_cast<unsigned char>(
-                *p >= 'a' && *p <= 'z' ?
-                *p - 32 : *p);
+        const auto ch = font_character(*p, font_case);
 
         const int width =
             static_cast<unsigned char>(
@@ -200,13 +203,14 @@ void draw_centered(
     bool is_title,
     int scale,
     u32 color,
-    bool afterglow)
+    bool afterglow,
+    FontCase font_case)
 {
     const auto& data =
         is_title ? fonts().title : fonts().menu;
 
     const int width =
-        font_text_width(data, text);
+        font_text_width(data, text, font_case);
 
     if (width <= 0)
     {
@@ -232,7 +236,8 @@ void draw_centered(
             text,
             data,
             scale,
-            C2D_Color32(30, 81, 43, 255));
+            C2D_Color32(30, 81, 43, 255),
+            font_case);
     }
 
     draw_font(
@@ -241,7 +246,8 @@ void draw_centered(
         text,
         data,
         scale,
-        color);
+        color,
+        font_case);
 }
 
 // --------------------------------------------------
@@ -336,36 +342,24 @@ static void draw_stage(Stage stage, bool planet_strike, bool menu_title)
         case Stage::piracy:
         {
             draw_centered(
-                "CYANIDE SOFTWARE",
-                48, true, 2, bright);
+                "SOURCE PORT BY",
+                65, false, 1, dim);
 
             draw_centered(
-                "PRESENTS",
-                86, false, 1, dim);
+                "xXNukem",
+                82, true, 2, bright, true, FontCase::as_written);
 
             C2D_DrawRectSolid(
-                83, 105, 0.5f,
+                83, 128, 0.5f,
                 154, 1, frame);
 
             draw_centered(
-                "A 3DS PORT MADE BY",
-                113, false, 1, dim);
-
-            draw_centered(
-                "CARLOS \"XXNUKEM\"",
-                133, false, 2, bright);
-
-            draw_centered(
-                "DE LA BARRERA",
-                158, false, 2, green);
-
-            draw_centered(
                 "ORIGINAL BSTONE PORT BY",
-                182, false, 1, dim);
+                149, false, 1, dim);
 
             draw_centered(
                 "BORIS I. BENDOVSKY",
-                195, false, 1, green);
+                167, false, 2, green);
 
             break;
         }
